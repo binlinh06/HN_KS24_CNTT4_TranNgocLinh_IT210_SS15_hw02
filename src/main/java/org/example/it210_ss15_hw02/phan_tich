@@ -1,0 +1,11 @@
+Câu UPDATE không chạy vì:
+
+Trong Spring Data JPA, @Query mặc định là SELECT
+Bạn đang dùng UPDATE (thay đổi dữ liệu) nhưng thiếu @Modifying
+Ngoài ra, UPDATE cần chạy trong transaction, nhưng chưa có @Transactional
+
+Kết quả:
+
+Không lỗi compile
+Không update DB
+UI vẫn báo “thành công” (do method void không kiểm tra kết quả)
